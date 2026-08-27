@@ -1,93 +1,107 @@
 # LaunchForge AI
 
-LaunchForge AI is a multi-agent product studio that turns a rough product idea into a focused launch blueprint. Enter an idea and a specialized AI strategist returns positioning, target customers, product benefits, launch messaging, go-to-market steps, and risks to consider.
+> Turn one product idea into a complete launch strategy using a team of specialized AI agents.
 
-## What It Does
+LaunchForge AI is a production-style multi-agent AI product studio built with Next.js, LangGraph, LangChain, and Groq.
 
-- Accepts product ideas for SaaS, mobile apps, services, marketplaces, and more
-- Generates product positioning and target audience segments
-- Creates a launch headline and clear product benefits
-- Suggests practical launch channels and campaign steps
-- Highlights risks and assumptions before launch
-- Uses a compact Groq-powered workflow to keep generation fast and quota-conscious
+Instead of asking one AI model to handle everything, LaunchForge breaks the product-launch problem into specialized stages. Each agent focuses on a specific responsibility and passes its output to the next stage of the workflow.
 
-## Tech Stack
+The result is a structured launch blueprint covering product positioning, target audience, launch messaging, benefits, go-to-market strategy, and potential risks.
 
-- Next.js 16 with the App Router
-- React 19 and TypeScript
-- Tailwind CSS 4
-- LangChain and LangGraph
-- Groq API with `openai/gpt-oss-20b`
-- Lucide React icons
+---
 
-## Run Locally
+## ✨ What LaunchForge Does
 
-### 1. Install dependencies
+Give LaunchForge a raw product idea such as:
 
-```bash
-npm install
-```
+> "An AI-powered fitness coach for busy professionals"
 
-### 2. Add your Groq API key
+The multi-agent workflow transforms that idea into a structured launch strategy.
 
-Create a `.env.local` file in the project root:
+### Generated Output
 
-```env
-GROQ_API_KEY=your_groq_api_key_here
-```
+- Product positioning
+- Target audience
+- Product benefits
+- Launch messaging
+- Go-to-market strategy
+- Launch channels
+- Key risks and assumptions
+- Strategic recommendations
 
-Create a key from the [Groq Console](https://console.groq.com/keys). Never commit `.env.local` or share your API key publicly.
+---
 
-### 3. Start the development server
+## 🤖 Multi-Agent Architecture
 
-```bash
-npm run dev
-```
+LaunchForge uses a specialized agent workflow instead of relying on a single general-purpose response.
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+### 1. Research Agent
 
-## Available Scripts
+Analyzes the product idea and identifies:
 
-```bash
-npm run dev      # Start the local development server
-npm run lint     # Run ESLint
-npm run build    # Create a production build
-npm run start    # Start the production server
-```
+- Market opportunities
+- Customer problems
+- Relevant trends
+- Competitive considerations
+- Important research insights
 
-## How It Works
+### 2. Product Strategist Agent
 
-1. The user submits a product idea from the LaunchForge workspace.
-2. The `/api/launch` route validates the request and invokes the LangGraph workflow.
-3. The strategist agent uses Groq to create a structured JSON launch result.
-4. The result is rendered as positioning, audience, benefits, messaging, strategy, and risks.
+Uses the research to define:
 
-The current workflow intentionally uses one compact model request per launch. This keeps the experience responsive and reduces the chance of hitting Groq token-per-minute limits during development.
+- Product positioning
+- Core value proposition
+- Target customers
+- Product benefits
+- Differentiation
 
-## Deploying
+### 3. Marketing Agent
 
-LaunchForge can be deployed to Vercel or any platform that supports Next.js:
+Transforms the strategy into launch messaging and marketing direction:
 
-1. Import this repository: [github.com/hemant-312011/launchforge](https://github.com/hemant-312011/launchforge)
-2. Set the `GROQ_API_KEY` environment variable in the hosting provider.
-3. Use `npm run build` as the build command.
-4. Deploy and open the generated URL.
+- Launch headline
+- Marketing message
+- Customer-facing benefits
+- Launch channels
+- Campaign ideas
 
-Keep the API key server-side. The application reads it from the API route and does not expose it to the browser.
+### 4. Final Strategist Agent
 
-## Example Ideas
+Combines the previous agent outputs and produces the final launch blueprint.
 
-Try prompts such as:
+It also identifies:
 
-- An AI code review platform for software teams
-- A meal-planning app for people with dietary restrictions
-- A collaboration workspace for remote engineering teams
-- A language tutor that gives real-time pronunciation feedback
+- Strategic risks
+- Assumptions
+- Recommended launch steps
+- Final positioning
 
-## Notes
+---
 
-Groq applies rate limits based on model and account tier. If a request returns a `429` response, wait for the reset window before trying again. The app displays a clear message for this case.
+## 🔄 Agent Workflow
 
-## License
-
-This project is for learning and experimentation.
+```text
+                    Product Idea
+                         │
+                         ▼
+                ┌─────────────────┐
+                │ Research Agent  │
+                └────────┬────────┘
+                         │
+                         ▼
+              ┌─────────────────────┐
+              │ Product Strategist  │
+              └──────────┬──────────┘
+                         │
+                         ▼
+               ┌──────────────────┐
+               │ Marketing Agent  │
+               └────────┬─────────┘
+                        │
+                        ▼
+             ┌──────────────────────┐
+             │ Final Strategist     │
+             └──────────┬───────────┘
+                        │
+                        ▼
+                 Launch Blueprint
